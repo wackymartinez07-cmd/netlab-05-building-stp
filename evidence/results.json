@@ -3,10 +3,11 @@
   "packetTracer": "9.0.1.0858",
   "sha256": {
     "build/plan.json": "c3cbb7fcc9dab24cfe1b7a6b21d83dcfea93eb46ba4ebef33a980f30d041a269",
-    "lab.pkt": "0463499e068d8decea9b3f3aa917614038b4fae64087ae012de76a909e7e6faa",
-    "evidence/topology.png": "413485511b459663c1a775963642be9a440ae3e43229e6d014c27f008f55a7c9"
+    "lab.pkt": "2261ff0ad18b6ba3e82036539dcfa1ac52268ca6c68676da7235419a3b5c4045",
+    "evidence/topology.png": "ebbe864256b72f9b11f19355470f2bded5bb20c08629bc3343d0818a81ba0f18",
+    "presentation.json": "d1adeed334e9e062ee54bbc6fa8708eef6bef627c48a2d4b2d275592f3e5d080"
   },
-  "packetBytes": 74280,
+  "packetBytes": 77554,
   "devices": 9,
   "links": 9,
   "offline": {
@@ -746,6 +747,9 @@
         "devices": 9,
         "links": 9,
         "implicitPowerDevices": 1,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0"
+        ],
         "matchedPortPairs": 9,
         "addressDifferences": [],
         "unnumbered": [
@@ -952,8 +956,8 @@
         "rootPort": "GigabitEthernet0/1",
         "pathCost": 19,
         "roles": [
-          "Gi0/1            Root FWD 19        128.25   P2p",
-          "Gi0/2            Altn BLK 4         128.26   P2p"
+          "Gi0/2            Altn BLK 4         128.26   P2p",
+          "Gi0/1            Root FWD 19        128.25   P2p"
         ]
       },
       "pass": true
@@ -1023,6 +1027,30 @@
         "html_bytes": 40
       },
       "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "native presentation",
+      "source": "logical workspace",
+      "destination": "saved Packet Tracer project",
+      "expectation": "exact editable labels, scenario, flow diagram and project description",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0"
+        ],
+        "matchedNotes": 11,
+        "projectDescription": true
+      },
+      "pass": true
     }
-  ]
+  ],
+  "presentation": {
+    "nativeNotes": 11,
+    "verifiedAfterReopen": true,
+    "networkSourceSha256": "0463499e068d8decea9b3f3aa917614038b4fae64087ae012de76a909e7e6faa",
+    "provenance": "Baseline and fault exercises used the original network. The reopened phase tested the annotated binary without reapplying any device or service configuration."
+  }
 }
