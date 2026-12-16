@@ -1,0 +1,12 @@
+{
+  "site_cidr": "10.5.0.0/16",
+  "lan_ids": [
+    10,
+    20,
+    30,
+    40
+  ],
+  "wan_count": 0,
+  "root_priority": 4096,
+  "secondary_priority": 8192
+}

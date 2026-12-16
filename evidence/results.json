@@ -1,0 +1,1028 @@
+{
+  "lab": "netlab-05-building-stp",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "c3cbb7fcc9dab24cfe1b7a6b21d83dcfea93eb46ba4ebef33a980f30d041a269",
+    "lab.pkt": "0463499e068d8decea9b3f3aa917614038b4fae64087ae012de76a909e7e6faa",
+    "evidence/topology.png": "413485511b459663c1a775963642be9a440ae3e43229e6d014c27f008f55a7c9"
+  },
+  "packetBytes": 74280,
+  "devices": 9,
+  "links": 9,
+  "offline": {
+    "negativeTestsPassed": 7,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [
+          "R1:GigabitEthernet0/0"
+        ],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "VLANs and trunks",
+      "source": "SW1",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            [
+              "FastEthernet0/1"
+            ]
+          ]
+        ],
+        "trunk": [
+          "Fa0/21      on           802.1q         trunking      1",
+          "Fa0/22      on           802.1q         trunking      1",
+          "Fa0/23      on           802.1q         trunking      1",
+          "Gig0/1      on           802.1q         trunking      1",
+          "Fa0/21      10,20,30,40",
+          "Fa0/22      10,20,30,40",
+          "Fa0/23      10,20,30,40",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "VLANs and trunks",
+      "source": "SW2",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "VLANs and trunks",
+      "source": "SW3",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "VLANs and trunks",
+      "source": "SW4",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "Rapid PVST root and alternate",
+      "source": "SW3",
+      "destination": "SW1 via VLAN 20",
+      "expectation": "SW3 G0/1 root forwarding, G0/2 alternate blocked",
+      "actual": {
+        "roots": [
+          [
+            10,
+            4106,
+            true
+          ],
+          [
+            20,
+            4116,
+            true
+          ],
+          [
+            30,
+            4126,
+            true
+          ],
+          [
+            40,
+            4136,
+            true
+          ]
+        ],
+        "secondary": [
+          [
+            10,
+            8202
+          ],
+          [
+            20,
+            8212
+          ],
+          [
+            30,
+            8222
+          ],
+          [
+            40,
+            8232
+          ]
+        ],
+        "rootPort": "GigabitEthernet0/1",
+        "pathCost": 19,
+        "roles": [
+          "Gi0/1            Root FWD 19        128.25   P2p",
+          "Gi0/2            Altn BLK 4         128.26   P2p"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "interface state",
+      "source": "SW1",
+      "destination": "FastEthernet0/22",
+      "expectation": "administratively down",
+      "actual": [
+        "FastEthernet0/22       unassigned      YES manual administratively down down "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "Rapid PVST root and alternate",
+      "source": "SW3",
+      "destination": "SW1 via VLAN 20",
+      "expectation": "SW3 G0/2 root forwarding via SW2",
+      "actual": {
+        "roots": [
+          [
+            10,
+            4106,
+            true
+          ],
+          [
+            20,
+            4116,
+            true
+          ],
+          [
+            30,
+            4126,
+            true
+          ],
+          [
+            40,
+            4136,
+            true
+          ]
+        ],
+        "secondary": [
+          [
+            10,
+            8202
+          ],
+          [
+            20,
+            8212
+          ],
+          [
+            30,
+            8222
+          ],
+          [
+            40,
+            8232
+          ]
+        ],
+        "rootPort": "GigabitEthernet0/2",
+        "pathCost": 23,
+        "roles": [
+          "Gi0/2            Root FWD 4         128.26   P2p"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "interface state",
+      "source": "SW1",
+      "destination": "FastEthernet0/22",
+      "expectation": "up/up",
+      "actual": [
+        "FastEthernet0/22       unassigned      YES manual up                    up "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [
+          "R1:GigabitEthernet0/0"
+        ],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "VLANs and trunks",
+      "source": "SW1",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            [
+              "FastEthernet0/1"
+            ]
+          ]
+        ],
+        "trunk": [
+          "Fa0/21      on           802.1q         trunking      1",
+          "Fa0/22      on           802.1q         trunking      1",
+          "Fa0/23      on           802.1q         trunking      1",
+          "Gig0/1      on           802.1q         trunking      1",
+          "Fa0/21      10,20,30,40",
+          "Fa0/22      10,20,30,40",
+          "Fa0/23      10,20,30,40",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "VLANs and trunks",
+      "source": "SW2",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "VLANs and trunks",
+      "source": "SW3",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "VLANs and trunks",
+      "source": "SW4",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "Rapid PVST root and alternate",
+      "source": "SW3",
+      "destination": "SW1 via VLAN 20",
+      "expectation": "SW3 G0/1 root forwarding, G0/2 alternate blocked",
+      "actual": {
+        "roots": [
+          [
+            10,
+            4106,
+            true
+          ],
+          [
+            20,
+            4116,
+            true
+          ],
+          [
+            30,
+            4126,
+            true
+          ],
+          [
+            40,
+            4136,
+            true
+          ]
+        ],
+        "secondary": [
+          [
+            10,
+            8202
+          ],
+          [
+            20,
+            8212
+          ],
+          [
+            30,
+            8222
+          ],
+          [
+            40,
+            8232
+          ]
+        ],
+        "rootPort": "GigabitEthernet0/1",
+        "pathCost": 19,
+        "roles": [
+          "Gi0/1            Root FWD 19        128.25   P2p",
+          "Gi0/2            Altn BLK 4         128.26   P2p"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW3",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW4",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 9,
+        "links": 9,
+        "implicitPowerDevices": 1,
+        "matchedPortPairs": 9,
+        "addressDifferences": [],
+        "unnumbered": [
+          "R1:GigabitEthernet0/0"
+        ],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "VLANs and trunks",
+      "source": "SW1",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            [
+              "FastEthernet0/1"
+            ]
+          ]
+        ],
+        "trunk": [
+          "Fa0/21      on           802.1q         trunking      1",
+          "Fa0/22      on           802.1q         trunking      1",
+          "Fa0/23      on           802.1q         trunking      1",
+          "Gig0/1      on           802.1q         trunking      1",
+          "Fa0/21      10,20,30,40",
+          "Fa0/22      10,20,30,40",
+          "Fa0/23      10,20,30,40",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "VLANs and trunks",
+      "source": "SW2",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "VLANs and trunks",
+      "source": "SW3",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            30,
+            []
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/2      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40",
+          "Gig0/2      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "VLANs and trunks",
+      "source": "SW4",
+      "destination": "access and uplink ports",
+      "expectation": "assigned access VLANs, 802.1Q forwarding on configured trunks with native 1",
+      "actual": {
+        "access": [
+          [
+            10,
+            []
+          ],
+          [
+            20,
+            []
+          ],
+          [
+            30,
+            [
+              "FastEthernet0/1"
+            ]
+          ],
+          [
+            40,
+            []
+          ]
+        ],
+        "trunk": [
+          "Gig0/1      on           802.1q         trunking      1",
+          "Gig0/1      10,20,30,40"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "Rapid PVST root and alternate",
+      "source": "SW3",
+      "destination": "SW1 via VLAN 20",
+      "expectation": "SW3 G0/1 root forwarding, G0/2 alternate blocked",
+      "actual": {
+        "roots": [
+          [
+            10,
+            4106,
+            true
+          ],
+          [
+            20,
+            4116,
+            true
+          ],
+          [
+            30,
+            4126,
+            true
+          ],
+          [
+            40,
+            4136,
+            true
+          ]
+        ],
+        "secondary": [
+          [
+            10,
+            8202
+          ],
+          [
+            20,
+            8212
+          ],
+          [
+            30,
+            8222
+          ],
+          [
+            40,
+            8232
+          ]
+        ],
+        "rootPort": "GigabitEthernet0/1",
+        "pathCost": 19,
+        "roles": [
+          "Gi0/1            Root FWD 19        128.25   P2p",
+          "Gi0/2            Altn BLK 4         128.26   P2p"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.5.40.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.5.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.5.40.10",
+      "expectation": "retrieve netlab-05-SRV1",
+      "actual": {
+        "url": "http://10.5.40.10",
+        "text": "netlab-05-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    }
+  ]
+}
